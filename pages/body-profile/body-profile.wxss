@@ -1,0 +1,262 @@
+.container {
+  padding: 24rpx;
+  background-color: #f6f7f9;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 50rpx;
+}
+
+.avatar-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 24rpx;
+}
+
+.avatar-left {
+  width: 160rpx;
+  height: 210rpx;
+  border-radius: 14rpx;
+  background: #f5f6f8;
+  border: 2rpx dashed #cbd5e1;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-photo {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #94a3b8;
+}
+
+.plus {
+  font-size: 44rpx;
+  line-height: 1;
+  margin-bottom: 8rpx;
+}
+
+.p-txt {
+  font-size: 22rpx;
+}
+
+.avatar-right {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.avatar-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #222222;
+  margin-bottom: 10rpx;
+}
+
+.avatar-desc {
+  font-size: 23rpx;
+  color: #666666;
+  line-height: 1.45;
+  margin-bottom: 16rpx;
+}
+
+.reupload-btn {
+  display: inline-block;
+  font-size: 24rpx;
+  color: #07c160;
+  background: #e6f7ee;
+  padding: 8rpx 22rpx;
+  border-radius: 28rpx;
+  font-weight: bold;
+}
+
+.preview-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 24rpx;
+}
+
+.mannequin-box {
+  width: 240rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fafafa;
+  border-radius: 16rpx;
+  padding: 20rpx 10rpx;
+  border: 1rpx dashed #e0e0e0;
+}
+
+.head {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #d8dee9;
+  margin-bottom: 6rpx;
+}
+
+.neck {
+  width: 20rpx;
+  height: 14rpx;
+  background: #d8dee9;
+}
+
+.torso-upper {
+  height: 76rpx;
+  background: linear-gradient(135deg, #81a1c1, #5e81ac);
+  border-top-left-radius: 20rpx;
+  border-top-right-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.waist {
+  height: 44rpx;
+  background: #88c0d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.hips {
+  height: 60rpx;
+  background: #5e81ac;
+  border-bottom-left-radius: 24rpx;
+  border-bottom-right-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.legs {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12rpx;
+  box-sizing: border-box;
+  margin-top: 4rpx;
+  transition: all 0.2s ease;
+}
+
+.leg {
+  width: 28%;
+  height: 100%;
+  background: #d8dee9;
+  border-bottom-left-radius: 10rpx;
+  border-bottom-right-radius: 10rpx;
+}
+
+.part-label {
+  font-size: 18rpx;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.analysis-box {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.tag-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.body-type-badge {
+  background: #e6f7ee;
+  color: #07c160;
+  font-weight: bold;
+  font-size: 28rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  margin-right: 16rpx;
+}
+
+.bmi-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.advice-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.advice-desc {
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+.form-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #222222;
+  margin-bottom: 24rpx;
+}
+
+.input-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.input-item {
+  width: 47%;
+  margin-bottom: 24rpx;
+}
+
+.label {
+  display: block;
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 10rpx;
+}
+
+.input {
+  height: 76rpx;
+  background: #f5f6f8;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.save-btn {
+  background: #07c160;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: bold;
+  border-radius: 44rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+}
