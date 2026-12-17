@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- 新增：上传我的真人基准照 -->
+  <view class="avatar-card">
+    <view class="avatar-left" bindtap="chooseUserPhoto">
+      <image wx:if="{{userPhoto}}" src="{{userPhoto}}" mode="aspectFill" class="user-photo" />
+      <view wx:else class="photo-placeholder">
+        <text class="plus">+</text>
+        <text class="p-txt">上传全身照</text>
+      </view>
+    </view>
+    <view class="avatar-right">
+      <view class="avatar-title">AI 虚拟试衣数字分身</view>
+      <view class="avatar-desc">上传一张正面全身或半身照（保留脸部特征与身形），AI 将结合下方围度参数为你生成专属上身效果图。</view>
+      <view class="reupload-btn" bindtap="chooseUserPhoto">{{userPhoto ? '更换基准照' : '立即选择照片'}}</view>
+    </view>
+  </view>
+
+  <!-- 实时比例人台预览 + 体型诊断卡片 -->
+  <view class="preview-card">
+    <view class="mannequin-box">
+      <view class="head"></view>
+      <view class="neck"></view>
+      <view class="torso-upper" style="width: {{shoulderPx}}rpx; border-bottom-left-radius: 30rpx; border-bottom-right-radius: 30rpx;">
+        <text class="part-label">肩 {{form.shoulder}} / 胸 {{form.chest}}</text>
+      </view>
+      <view class="waist" style="width: {{waistPx}}rpx;">
+        <text class="part-label">腰 {{form.waist}}</text>
+      </view>
+      <view class="hips" style="width: {{hipPx}}rpx;">
+        <text class="part-label">臀 {{form.hip}}</text>
+      </view>
+      <view class="legs" style="height: {{legPx}}rpx; width: {{hipPx * 0.75}}rpx;">
+        <view class="leg"></view>
+        <view class="leg"></view>
+      </view>
+    </view>
+
+    <view class="analysis-box">
+      <view class="tag-row">
+        <text class="body-type-badge">{{bodyType}}</text>
+        <text class="bmi-text">BMI: {{bmi}}</text>
+      </view>
+      <view class="advice-title">专属选款建议：</view>
+      <view class="advice-desc">{{stylingAdvice}}</view>
+    </view>
+  </view>
+
+  <!-- 身材参数录入表单 -->
+  <view class="form-card">
+    <view class="section-title">基础体征与围度数据 (cm / kg)</view>
+    <view class="input-grid">
+      <view class="input-item">
+        <text class="label">身高 (cm)</text>
+        <input class="input" type="digit" data-field="height" value="{{form.height}}" bindinput="onInputChange" placeholder="165" />
+      </view>
+      <view class="input-item">
+        <text class="label">体重 (kg)</text>
+        <input class="input" type="digit" data-field="weight" value="{{form.weight}}" bindinput="onInputChange" placeholder="50" />
+      </view>
+      <view class="input-item">
+        <text class="label">肩宽 (cm)</text>
+        <input class="input" type="digit" data-field="shoulder" value="{{form.shoulder}}" bindinput="onInputChange" placeholder="38" />
+      </view>
+      <view class="input-item">
+        <text class="label">胸围 (cm)</text>
+        <input class="input" type="digit" data-field="chest" value="{{form.chest}}" bindinput="onInputChange" placeholder="84" />
+      </view>
+      <view class="input-item">
+        <text class="label">腰围 (cm)</text>
+        <input class="input" type="digit" data-field="waist" value="{{form.waist}}" bindinput="onInputChange" placeholder="64" />
+      </view>
+      <view class="input-item">
+        <text class="label">臀围 (cm)</text>
+        <input class="input" type="digit" data-field="hip" value="{{form.hip}}" bindinput="onInputChange" placeholder="90" />
+      </view>
+    </view>
+  </view>
+
+  <button class="save-btn" bindtap="saveProfile">保存数字分身与身材档案</button>
+</view>

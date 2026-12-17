@@ -1,121 +1,133 @@
-<!-- pages/add-outfit/add-outfit.wxml -->
 <view class="container">
-  <!-- 表单主体 -->
-  <view class="form-section">
-    <view class="form-item">
-      <text class="label required">穿搭名称</text>
-      <input class="input" placeholder="给这套穿搭起个名字吧" value="{{name}}" bindinput="onInput" data-key="name"/>
+  <!-- AI 虚拟试衣展示舞台 -->
+  <view class="fitting-room-card">
+    <view class="fitting-header">
+      <text class="fitting-title">AI 虚拟试衣镜</text>
+      <text class="fitting-badge">{{bodyType}} · {{bodyProfile.height}}cm</text>
     </view>
-    
-    <view class="form-item">
-      <text class="label">季节</text>
-      <!-- 修正：使用和其他页面统一的picker容器和样式 -->
-      <view class="picker-container">
-        <picker mode="selector" range="{{seasons}}" value="{{seasons.indexOf(season)}}" bindchange="onSeasonChange">
-          <view class="picker-content {{season ? '' : 'placeholder-style'}}">{{season || '请选择季节'}}</view>
-        </picker>
-        <view wx:if="{{season}}" class="clear-btn" bindtap="clearPicker" data-key="season">×</view>
+
+    <view class="fitting-stage">
+      <!-- 优先级 1：已生成的 AI 上身效果图 -->
+      <image
+        wx:if="{{outfitImage}}"
+        src="{{outfitImage}}"
+        mode="aspectFit"
+        class="ai-result-img"
+      />
+
+      <!-- 优先级 2：显示用户基准照 + 待试穿提示 -->
+      <view wx:elif="{{userPhoto}}" class="base-photo-wrap">
+        <image src="{{userPhoto}}" mode="aspectFit" class="base-photo-img" />
+        <view class="base-tip">已载入数字分身，选好衣服点击下方 AI 试穿</view>
+      </view>
+
+      <!-- 优先级 3：未上传基准照提示 -->
+      <view wx:else class="no-photo-wrap">
+        <text class="no-photo-title">尚未设置真人基准照</text>
+        <text class="no-photo-sub">请先去底部「身材」页上传你的全身照，即可体验 AI 换装</text>
       </view>
     </view>
 
-    <view class="form-item">
-      <text class="label">穿搭图</text>
-      <view class="upload-box" bindtap="chooseOutfitImage">
-        <image wx:if="{{outfitImage}}" src="{{outfitImage}}" class="preview" mode="aspectFill"></image>
-        <view wx:else class="upload-placeholder">+ 上传图片</view>
-      </view>
-      <view class="form-tip">不上传将默认使用第一件下裙或上衣的图片</view>
-    </view>
-  </view>
-
-  <!-- 上衣区 -->
-  <view class="category-section">
-    <view class="category-header">
-      <text class="title">上衣</text>
-      <button class="add-btn" size="mini" bindtap="openSelector" data-category="上衣">+ 添加</button>
-    </view>
-    <view class="clothes-container">
-      <view class="clothe-item" wx:for="{{selectedTops}}" wx:key="id">
-        <image src="{{item.imageUrl}}" class="clothe-thumb" mode="aspectFill"></image>
-        <view class="remove-icon" bindtap="removeSelectedItem" data-id="{{item.id}}" data-category="上衣">×</view>
-      </view>
-      <view wx:if="{{selectedTops.length === 0}}" class="empty-tip">暂未选择上衣</view>
-    </view>
-  </view>
-
-  <!-- 下裙区 -->
-  <view class="category-section">
-    <view class="category-header">
-      <text class="title">下裙</text>
-      <button class="add-btn" size="mini" bindtap="openSelector" data-category="下裙">+ 添加</button>
-    </view>
-    <view class="clothes-container">
-      <view class="clothe-item" wx:for="{{selectedSkirts}}" wx:key="id">
-        <image src="{{item.imageUrl}}" class="clothe-thumb" mode="aspectFill"></image>
-        <view class="remove-icon" bindtap="removeSelectedItem" data-id="{{item.id}}" data-category="下裙">×</view>
-      </view>
-      <view wx:if="{{selectedSkirts.length === 0}}" class="empty-tip">暂未选择下裙</view>
-    </view>
-  </view>
-
-  <!-- 配饰区 -->
-  <view class="category-section">
-    <view class="category-header">
-      <text class="title">配饰</text>
-      <button class="add-btn" size="mini" bindtap="openSelector" data-category="配饰">+ 添加</button>
-    </view>
-    <view class="clothes-container">
-      <view class="clothe-item" wx:for="{{selectedAccessories}}" wx:key="id">
-        <image src="{{item.imageUrl}}" class="clothe-thumb" mode="aspectFill"></image>
-        <view class="remove-icon" bindtap="removeSelectedItem" data-id="{{item.id}}" data-category="配饰">×</view>
-      </view>
-      <view wx:if="{{selectedAccessories.length === 0}}" class="empty-tip">暂未选择配饰</view>
-    </view>
-  </view>
-
-  <!-- 保存按钮 -->
-  <view class="action-bar">
-    <button class="save-btn" bindtap="saveOutfit">保存</button>
-  </view>
-</view>
-
-<!-- 衣物选择全屏弹窗 -->
-<view class="selector-popup" wx:if="{{isSelectorShow}}">
-  <view class="selector-header">
-    <view class="selector-title">选择{{currentCategory}}</view>
-    <view class="close-btn" bindtap="closeSelector">完成</view>
-  </view>
-
-  <!-- 筛选区域 -->
-  <view class="filter-section">
-    <scroll-view scroll-x class="filter-scroll">
-      <view 
-        wx:for="{{filterOptions}}" 
-        wx:key="*this"
-        class="filter-item {{currentFilter === item ? 'active' : ''}}"
-        bindtap="onFilterTap"
-        data-filter="{{item}}"
-      >
-        {{item}}
-      </view>
-    </scroll-view>
-  </view>
-
-  <view class="selector-list-wrapper">
-    <scroll-view scroll-y class="selector-list" bindscrolltolower="loadMoreSelectableClothes">
-    <view 
-      class="selector-item {{item.selected ? 'selected' : ''}}"
-      wx:for="{{selectableClothes}}" 
-      wx:key="id"
-      bindtap="toggleClothSelection"
-      data-id="{{item.id}}"
+    <!-- 核心触发按钮 -->
+    <button
+      class="ai-gen-btn"
+      loading="{{isGeneratingAI}}"
+      disabled="{{isGeneratingAI}}"
+      bindtap="generateAITryOn"
     >
-      <image src="{{item.imageUrl}}" class="selector-image" mode="aspectFill"></image>
-      <text>{{item.name}}</text>
-      <view class="checkbox {{item.selected ? 'checked' : ''}}"></view>
+      {{outfitImage ? '重新生成 AI 上身效果图' : '一键 AI 生成真人上身效果图'}}
+    </button>
+  </view>
+
+  <!-- 单品选择区 -->
+  <view class="section-card">
+    <view class="category-row">
+      <view class="cat-header">
+        <text class="cat-title">上装 ({{selectedTops.length}})</text>
+        <view class="add-chip" data-category="上衣" bindtap="openSelector">+ 从衣橱选</view>
+      </view>
+      <scroll-view scroll-x class="selected-scroll" wx:if="{{selectedTops.length > 0}}">
+        <view class="selected-item" wx:for="{{selectedTops}}" wx:key="id">
+          <image src="{{item.imageUrl}}" mode="aspectFill" />
+          <view class="del-badge" data-id="{{item.id}}" data-category="上衣" bindtap="removeSelectedItem">×</view>
+        </view>
+      </scroll-view>
     </view>
-    <view class="loading-tip" wx:if="{{loadingClothes}}">加载中...</view>
-    <view class="empty-tip" wx:if="{{!loadingClothes && selectableClothes.length === 0}}">这个分类下没有衣物哦</view>
-  </scroll-view>
+
+    <view class="category-row">
+      <view class="cat-header">
+        <text class="cat-title">下装 / 裙裤 ({{selectedSkirts.length}})</text>
+        <view class="add-chip" data-category="下裙" bindtap="openSelector">+ 从衣橱选</view>
+      </view>
+      <scroll-view scroll-x class="selected-scroll" wx:if="{{selectedSkirts.length > 0}}">
+        <view class="selected-item" wx:for="{{selectedSkirts}}" wx:key="id">
+          <image src="{{item.imageUrl}}" mode="aspectFill" />
+          <view class="del-badge" data-id="{{item.id}}" data-category="下裙" bindtap="removeSelectedItem">×</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="category-row no-border">
+      <view class="cat-header">
+        <text class="cat-title">配饰 / 鞋包 ({{selectedAccessories.length}})</text>
+        <view class="add-chip" data-category="配饰" bindtap="openSelector">+ 从衣橱选</view>
+      </view>
+      <scroll-view scroll-x class="selected-scroll" wx:if="{{selectedAccessories.length > 0}}">
+        <view class="selected-item" wx:for="{{selectedAccessories}}" wx:key="id">
+          <image src="{{item.imageUrl}}" mode="aspectFill" />
+          <view class="del-badge" data-id="{{item.id}}" data-category="配饰" bindtap="removeSelectedItem">×</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 穿搭命名与保存 -->
+  <view class="section-card">
+    <view class="form-row">
+      <text class="form-label">穿搭名称</text>
+      <input class="form-input" placeholder="例如：学院风针织套装" value="{{name}}" bindinput="onInput" />
+    </view>
+    <view class="form-row no-border">
+      <text class="form-label">适用季节</text>
+      <picker mode="selector" range="{{seasons}}" bindchange="onSeasonChange">
+        <view class="picker-val">{{season || '请选择季节 >'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="saveOutfit">保存穿搭方案至首页</button>
+
+  <!-- 衣橱选择弹窗 -->
+  <view class="modal-mask" wx:if="{{isSelectorShow}}" bindtap="closeSelector">
+    <view class="modal-panel" catchtap="true">
+      <view class="modal-top">
+        <text class="modal-title">选择{{currentCategory}}</text>
+        <text class="modal-done" bindtap="closeSelector">完成</text>
+      </view>
+      <scroll-view scroll-x class="filter-bar">
+        <view
+          wx:for="{{filterOptions}}"
+          wx:key="*this"
+          class="filter-pill {{currentFilter === item ? 'active' : ''}}"
+          data-filter="{{item}}"
+          bindtap="onFilterTap"
+        >{{item}}</view>
+      </scroll-view>
+      <scroll-view scroll-y class="clothes-grid-scroll" bindscrolltolower="loadMoreSelectableClothes">
+        <view class="clothes-grid" wx:if="{{selectableClothes.length > 0}}">
+          <view
+            wx:for="{{selectableClothes}}"
+            wx:key="id"
+            class="grid-card {{item.selected ? 'selected' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="toggleClothSelection"
+          >
+            <image src="{{item.imageUrl}}" mode="aspectFill" />
+            <view class="check-mark" wx:if="{{item.selected}}">✓</view>
+          </view>
+        </view>
+        <view class="empty-tip" wx:else>该分类下暂无衣物，请先去「衣橱」添加几件衣服吧~</view>
+      </scroll-view>
+    </view>
   </view>
 </view>

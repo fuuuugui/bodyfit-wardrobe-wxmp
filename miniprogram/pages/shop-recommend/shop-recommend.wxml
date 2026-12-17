@@ -1,0 +1,154 @@
+<view class="container">
+  <!-- 1. 今日季节与风格画像卡片 -->
+  <view class="profile-card">
+    <view class="card-top-row">
+      <view class="title-group">
+        <text class="card-title">今日季节与风格画像</text>
+        <text class="month-tip">{{currentMonth}}月智能匹配 · {{currentSeason}}</text>
+      </view>
+      <view class="body-pill" bindtap="goBodyProfile">
+        <text>{{bodyType}}</text>
+        <text class="pill-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 四季手动切换 -->
+    <view class="season-tabs">
+      <view
+        wx:for="{{seasons}}"
+        wx:key="*this"
+        class="season-tab {{currentSeason === item ? 'active' : ''}}"
+        data-season="{{item}}"
+        bindtap="onSeasonTap"
+      >
+        <text>{{item}}</text>
+        <text wx:if="{{item === detectedSeason}}" class="now-dot">当季</text>
+      </view>
+    </view>
+
+    <!-- 身材与衣橱数据概览 -->
+    <view class="metrics-box">
+      <view class="metric-item">
+        <text class="metric-val">{{bodyProfile.height}}cm / {{bodyProfile.weight}}kg</text>
+        <text class="metric-label">身材基准</text>
+      </view>
+      <view class="metric-divider"></view>
+      <view class="metric-item">
+        <text class="metric-val">{{wardrobeStats.total}} 件</text>
+        <text class="metric-label">衣橱总藏品</text>
+      </view>
+      <view class="metric-divider"></view>
+      <view class="metric-item">
+        <text class="metric-val">{{wardrobeStats.seasonCount}} 件</text>
+        <text class="metric-label">{{currentSeason}}单品</text>
+      </view>
+    </view>
+
+    <!-- 衣橱高频风格/色系/版型标签 -->
+    <view class="tags-section">
+      <text class="sub-label">衣橱高频风格与特征</text>
+      <view class="tag-list">
+        <view
+          wx:for="{{styleTags}}"
+          wx:key="*this"
+          class="style-tag"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 选款策略与衣橱缺口诊断 -->
+    <view class="diagnosis-box">
+      <view class="diagnosis-row">
+        <text class="diag-badge strategy">版型策略</text>
+        <text class="diag-text">{{bodyStrategy}}</text>
+      </view>
+      <view class="diagnosis-row">
+        <text class="diag-badge gap">衣橱缺口</text>
+        <text class="diag-text">{{gapDiagnosis}}</text>
+      </view>
+    </view>
+
+    <view class="quick-links" wx:if="{{wardrobeStats.total === 0}}">
+      <view class="quick-link-btn" bindtap="goWardrobe">+ 去完善衣橱数据，推荐更精准</view>
+    </view>
+  </view>
+
+  <!-- 2. 分类筛选栏 -->
+  <view class="filter-header">
+    <scroll-view scroll-x class="category-scroll" enable-flex>
+      <view
+        wx:for="{{categoryFilters}}"
+        wx:key="*this"
+        class="cat-pill {{currentCategory === item ? 'active' : ''}}"
+        data-category="{{item}}"
+        bindtap="onCategoryTap"
+      >{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <!-- 3. 精选补齐单品推荐列表 -->
+  <view class="recommend-list">
+    <view
+      wx:for="{{filteredList}}"
+      wx:key="id"
+      class="goods-card"
+    >
+      <view class="goods-top">
+        <view class="goods-badges">
+          <text class="cat-badge">{{item.category}}</text>
+          <text wx:if="{{item.isGapFill}}" class="gap-fill-badge">缺口补齐</text>
+        </view>
+        <view class="match-score">
+          <text class="score-num">{{item.matchScore}}%</text>
+          <text class="score-txt">契合度</text>
+        </view>
+      </view>
+
+      <view class="goods-name">{{item.name}}</view>
+
+      <!-- 适配体型标签 -->
+      <view class="fit-tags">
+        <text
+          wx:for="{{item.fitTags}}"
+          wx:for-item="tag"
+          wx:key="*this"
+          class="fit-tag"
+        >{{tag}}</text>
+      </view>
+
+      <!-- 穿搭理由 -->
+      <view class="reason-box">
+        <text class="reason-title">AI 推荐理由：</text>
+        <text class="reason-desc">{{item.reason}}</text>
+      </view>
+
+      <!-- 精准淘宝搜索关键词预览 -->
+      <view class="keyword-box">
+        <text class="keyword-label">淘宝搜索词</text>
+        <text class="keyword-text">{{item.taobaoKeyword}}</text>
+      </view>
+
+      <!-- 价格与淘宝跳转闭环按钮 -->
+      <view class="goods-footer">
+        <view class="price-group">
+          <text class="price-label">预估价</text>
+          <text class="price-val">{{item.priceRange}}</text>
+        </view>
+        <button
+          class="taobao-btn"
+          data-keyword="{{item.taobaoKeyword}}"
+          data-name="{{item.name}}"
+          bindtap="onGoTaobao"
+        >去淘宝搜同款</button>
+      </view>
+    </view>
+
+    <view class="empty-box" wx:if="{{filteredList.length === 0}}">
+      <text class="empty-txt">当前分类暂无推荐单品，切换其他分类看看吧~</text>
+    </view>
+  </view>
+
+  <view class="footer-note">
+    点击「去淘宝搜同款」自动复制精准搜索词，打开手机淘宝即可直接比价选购
+  </view>
+</view>

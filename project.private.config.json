@@ -1,6 +1,7 @@
 {
   "libVersion": "3.18.2",
-  "projectname": "miniprogram",
+  "projectname": "MyClosetLook",
+  "condition": {},
   "setting": {
     "urlCheck": false,
     "coverView": true,
@@ -8,8 +9,16 @@
     "skylineRenderEnable": false,
     "preloadBackgroundData": false,
     "autoAudits": false,
-    "showShadowRootInWxmlPanel": true,
+    "useApiHook": true,
+    "showShadowRootInWxmlPanel": false,
+    "useStaticServer": true,
+    "useLanDebug": false,
+    "showES6CompileOption": false,
     "compileHotReLoad": true,
-    "useGlassEaselForWxml": false
+    "useGlassEaselForWxml": false,
+    "checkInvalidKey": true,
+    "ignoreDevUnusedFiles": true,
+    "bigPackageSizeSupport": false,
+    "useIsolateContext": false
   }
 }

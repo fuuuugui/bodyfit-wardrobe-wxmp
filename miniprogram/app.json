@@ -2,6 +2,7 @@
   "pages": [
     "pages/index/index",
     "pages/wardrobe/wardrobe",
+    "pages/body-profile/body-profile",
     "pages/add-clothes/add-clothes",
     "pages/edit-clothes/edit-clothes",
     "pages/clothes-detail/clothes-detail",
@@ -10,7 +11,8 @@
     "pages/edit-tags/edit-tags",
     "pages/edit-outfit/edit-outfit",
     "pages/tags-manage/tags-manage",
-    "pages/data-import/data-import"
+    "pages/data-import/data-import",
+    "pages/shop-recommend/shop-recommend"
   ],
   "window": {
     "navigationBarTitleText": "我的穿搭",
@@ -35,10 +37,22 @@
         "selectedIconPath": "images/tab-wardrobe-active.png"
       },
       {
+        "pagePath": "pages/body-profile/body-profile",
+        "text": "身材",
+        "iconPath": "images/tab-wardrobe.png",
+        "selectedIconPath": "images/tab-wardrobe-active.png"
+      },
+      {
         "pagePath": "pages/tags-manage/tags-manage",
         "text": "分类",
         "iconPath": "images/tab-tags.png",
         "selectedIconPath": "images/tab-tags-active.png"
+      },
+      {
+        "pagePath": "pages/shop-recommend/shop-recommend",
+        "text": "灵感购",
+        "iconPath": "images/tab-outfit.png",
+        "selectedIconPath": "images/tab-outfit-active.png"
       }
     ]
   },

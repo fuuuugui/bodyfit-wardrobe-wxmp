@@ -1,0 +1,447 @@
+.container {
+  padding: 24rpx;
+  background-color: #f6f7f9;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 60rpx;
+}
+
+/* 顶部画像卡片 */
+.profile-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 24rpx;
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #222222;
+}
+
+.month-tip {
+  font-size: 22rpx;
+  color: #888888;
+  margin-top: 6rpx;
+}
+
+.body-pill {
+  display: flex;
+  align-items: center;
+  background: #e6f7ee;
+  color: #07c160;
+  font-size: 24rpx;
+  font-weight: bold;
+  padding: 8rpx 18rpx;
+  border-radius: 30rpx;
+  flex-shrink: 0;
+}
+
+.pill-arrow {
+  margin-left: 6rpx;
+  font-size: 28rpx;
+  line-height: 1;
+}
+
+/* 四季切换标签 */
+.season-tabs {
+  display: flex;
+  justify-content: space-between;
+  background: #f5f6f8;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.season-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #666666;
+  transition: all 0.2s;
+}
+
+.season-tab.active {
+  background: #07c160;
+  color: #ffffff;
+  font-weight: bold;
+  box-shadow: 0 4rpx 10rpx rgba(7, 193, 96, 0.25);
+}
+
+.now-dot {
+  font-size: 18rpx;
+  margin-left: 6rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 12rpx;
+  background: rgba(7, 193, 96, 0.14);
+  color: #07c160;
+}
+
+.season-tab.active .now-dot {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* 数据概览条 */
+.metrics-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #f8fafc;
+  border-radius: 14rpx;
+  padding: 18rpx 12rpx;
+  margin-bottom: 22rpx;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.metric-val {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #222222;
+}
+
+.metric-label {
+  font-size: 20rpx;
+  color: #888888;
+  margin-top: 6rpx;
+}
+
+.metric-divider {
+  width: 2rpx;
+  height: 44rpx;
+  background: #e2e8f0;
+}
+
+/* 衣橱高频标签 */
+.tags-section {
+  margin-bottom: 20rpx;
+}
+
+.sub-label {
+  display: block;
+  font-size: 23rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.style-tag {
+  font-size: 22rpx;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 6rpx 18rpx;
+  border-radius: 24rpx;
+}
+
+/* 策略与缺口诊断 */
+.diagnosis-box {
+  background: #fafafa;
+  border-radius: 14rpx;
+  padding: 18rpx;
+  border: 1rpx solid #f0f0f0;
+}
+
+.diagnosis-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.diagnosis-row:last-child {
+  margin-bottom: 0;
+}
+
+.diag-badge {
+  font-size: 20rpx;
+  font-weight: bold;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+
+.diag-badge.strategy {
+  background: #e6f7ee;
+  color: #07c160;
+}
+
+.diag-badge.gap {
+  background: #fff3e8;
+  color: #ff6a00;
+}
+
+.diag-text {
+  font-size: 24rpx;
+  color: #444444;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.quick-links {
+  margin-top: 18rpx;
+  text-align: center;
+}
+
+.quick-link-btn {
+  display: inline-block;
+  font-size: 24rpx;
+  color: #07c160;
+  background: #e6f7ee;
+  padding: 10rpx 28rpx;
+  border-radius: 30rpx;
+  font-weight: bold;
+}
+
+/* 分类筛选栏 */
+.filter-header {
+  margin-bottom: 20rpx;
+}
+
+.category-scroll {
+  display: flex;
+  white-space: nowrap;
+  height: 68rpx;
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 28rpx;
+  height: 60rpx;
+  margin-right: 16rpx;
+  border-radius: 30rpx;
+  background: #ffffff;
+  color: #666666;
+  font-size: 25rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+}
+
+.cat-pill.active {
+  background: #222222;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* 推荐商品卡片 */
+.recommend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.goods-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 26rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.goods-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.goods-badges {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.cat-badge {
+  font-size: 21rpx;
+  color: #555555;
+  background: #f1f5f9;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+.gap-fill-badge {
+  font-size: 21rpx;
+  color: #ff5000;
+  background: #fff1e8;
+  font-weight: bold;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+.match-score {
+  display: flex;
+  align-items: baseline;
+  color: #07c160;
+}
+
+.score-num {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.score-txt {
+  font-size: 20rpx;
+  margin-left: 4rpx;
+}
+
+.goods-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1e293b;
+  margin-bottom: 14rpx;
+  line-height: 1.35;
+}
+
+.fit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 16rpx;
+}
+
+.fit-tag {
+  font-size: 21rpx;
+  color: #07c160;
+  background: #e6f7ee;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.reason-box {
+  background: #f8fafc;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+  line-height: 1.55;
+}
+
+.reason-title {
+  font-size: 23rpx;
+  font-weight: bold;
+  color: #334155;
+}
+
+.reason-desc {
+  font-size: 23rpx;
+  color: #555555;
+}
+
+.keyword-box {
+  display: flex;
+  align-items: center;
+  background: #fff9f5;
+  border: 1rpx dashed #ffbb96;
+  border-radius: 12rpx;
+  padding: 12rpx 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.keyword-label {
+  font-size: 20rpx;
+  color: #ff5000;
+  background: #ffe8d9;
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+.keyword-text {
+  font-size: 23rpx;
+  color: #663c1f;
+  flex: 1;
+  word-break: break-all;
+}
+
+.goods-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8rpx;
+  border-top: 1rpx solid #f1f5f9;
+}
+
+.price-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-label {
+  font-size: 20rpx;
+  color: #94a3b8;
+}
+
+.price-val {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ff5000;
+  margin-top: 2rpx;
+}
+
+.taobao-btn {
+  margin: 0;
+  padding: 0 32rpx;
+  height: 74rpx;
+  line-height: 74rpx;
+  border-radius: 37rpx;
+  background: linear-gradient(135deg, #ff8800 0%, #ff5000 100%);
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: bold;
+  box-shadow: 0 6rpx 16rpx rgba(255, 80, 0, 0.28);
+}
+
+.taobao-btn::after {
+  border: none;
+}
+
+.empty-box {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 80rpx 30rpx;
+  text-align: center;
+}
+
+.empty-txt {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 22rpx;
+  color: #94a3b8;
+  margin-top: 30rpx;
+  padding: 0 20rpx;
+  line-height: 1.5;
+}
